@@ -17,7 +17,7 @@ internal sealed class GeminiToolDeclarationProvider : IGeminiToolDeclarationProv
             [
                 new FunctionDeclaration
                 {
-                    Name = ToolNames.AddTransaction,
+                    Name = ToolNames.AddTransactions,
                     Description = $"Add one or more financial transactions ({TransactionTypesDescription}).",
                     Parameters = new Schema
                     {
@@ -245,7 +245,7 @@ internal sealed class GeminiToolDeclarationProvider : IGeminiToolDeclarationProv
 
     public static class ToolNames
     {
-        public const string AddTransaction = "add_transaction";
+        public const string AddTransactions = "add_transactions";
         public const string DeleteTransactions = "delete_transactions";
         public const string UpdateTransaction = "update_transaction";
         public const string GetTransactions = "get_transactions";

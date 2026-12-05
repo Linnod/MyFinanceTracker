@@ -159,7 +159,14 @@ internal sealed partial class GeminiInputProcessor(
             {
                 Parts = [new Part { Text = await promptBuilder.BuildSystemInstruction(ct) }]
             },
-            Tools = [.. declarationProvider.GetToolDeclarations()]
+            Tools = [.. declarationProvider.GetToolDeclarations()],
+            ToolConfig = new ToolConfig
+            {
+                FunctionCallingConfig = new FunctionCallingConfig
+                {
+                    Mode = FunctionCallingConfigMode.Validated
+                }
+            }
         };
 
     private async Task<List<UseCaseResponse>> ExecuteTools(List<FunctionCall> functionCalls, CancellationToken ct)

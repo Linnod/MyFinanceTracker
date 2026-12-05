@@ -2,7 +2,7 @@ using MyFinanceTracker.Domain.Entities;
 
 namespace MyFinanceTracker.InputProcessing.Gemini.Parsing;
 
-internal sealed record AddTransactionArgs(
+internal sealed record AddTransactionsArgs(
     TransactionType Type,
     IReadOnlyList<decimal>? Amounts,
     string? CategoryId,

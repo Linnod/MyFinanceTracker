@@ -32,7 +32,7 @@ public sealed class PipelineIntegrationTests
             categories.Should().ContainSingle(c => c.Id == "food" && c.Name == "Food" && !c.IsArchived);
         }
 
-        fixture.GeminiHandler.EnqueueFunctionCall("add_transaction", new
+        fixture.GeminiHandler.EnqueueFunctionCall("add_transactions", new
         {
             type = "expense",
             amounts = new[] { 15.50m },
@@ -103,7 +103,7 @@ public sealed class PipelineIntegrationTests
 
         await fixture.InitializeDatabase();
 
-        fixture.GeminiHandler.EnqueueFunctionCall("add_transaction", new
+        fixture.GeminiHandler.EnqueueFunctionCall("add_transactions", new
         {
             type = "expense",
             amounts = new[] { 25m },
@@ -297,7 +297,7 @@ public sealed class PipelineIntegrationTests
         fixture.SheetsClient.SeedCategory("food", "Food", isArchived: false);
         await fixture.InitializeDatabase();
 
-        fixture.GeminiHandler.EnqueueFunctionCall("add_transaction", new
+        fixture.GeminiHandler.EnqueueFunctionCall("add_transactions", new
         {
             type = "expense",
             amounts = new[] { 32.45m },

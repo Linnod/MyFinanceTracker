@@ -28,7 +28,7 @@ internal sealed partial class GeminiToolExecutor(
 
         var result = functionCall.Name switch
         {
-            GeminiToolDeclarationProvider.ToolNames.AddTransaction => await HandleAddTransaction(args, ct),
+            GeminiToolDeclarationProvider.ToolNames.AddTransactions => await HandleAddTransactions(args, ct),
             GeminiToolDeclarationProvider.ToolNames.DeleteTransactions => await HandleDeleteTransactions(args, ct),
             GeminiToolDeclarationProvider.ToolNames.UpdateTransaction => await HandleUpdateTransaction(args, ct),
             GeminiToolDeclarationProvider.ToolNames.ListCategories => await HandleListCategories(ct),
@@ -43,9 +43,9 @@ internal sealed partial class GeminiToolExecutor(
         return result;
     }
 
-    private async Task<UseCaseResponse> HandleAddTransaction(ToolCallArgs args, CancellationToken ct)
+    private async Task<UseCaseResponse> HandleAddTransactions(ToolCallArgs args, CancellationToken ct)
     {
-        var typedArgs = args.To<AddTransactionArgs>();
+        var typedArgs = args.To<AddTransactionsArgs>();
         if (typedArgs is null)
         {
             return new CreateTransactionsResponse.Failure();

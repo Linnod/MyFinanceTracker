@@ -152,7 +152,7 @@ public class ToolCallArgsTests
     }
 
     [Fact]
-    void To_WhenAddTransactionArgsHasMissingOrNullAmounts_ShouldDefaultAmountsToEmptyList()
+    void To_WhenAddTransactionsArgsHasMissingOrNullAmounts_ShouldDefaultAmountsToEmptyList()
     {
         // arrange
         using var jsonDoc = JsonDocument.Parse("""
@@ -170,7 +170,7 @@ public class ToolCallArgsTests
         var sut = new ToolCallArgs(args);
 
         // act
-        var result = sut.To<AddTransactionArgs>();
+        var result = sut.To<AddTransactionsArgs>();
 
         // assert
         result.Should().NotBeNull();

@@ -36,6 +36,8 @@ public class GeminiInputProcessorTests
             .GetString().Should().Be("System instruction");
         root.GetProperty("tools")[0].GetProperty("functionDeclarations")[0].GetProperty("name")
             .GetString().Should().Be("record_transaction");
+        root.GetProperty("toolConfig").GetProperty("functionCallingConfig").GetProperty("mode")
+            .GetString().Should().Be("VALIDATED");
         root.GetProperty("generationConfig").GetProperty("temperature").GetSingle().Should().Be(0f);
         fixture.Handler.RequestUri!.AbsolutePath.Should().EndWith("/models/test-model:generateContent");
     }
@@ -425,7 +427,7 @@ public class GeminiInputProcessorTests
         // arrange
         using var fixture = new Fixture("""
             {"candidates":[{"content":{"parts":[
-              {"functionCall":{"name":"add_transaction","args":{"amount":42}}}
+              {"functionCall":{"name":"add_transactions","args":{"amount":42}}}
             ]}}]}
             """);
         byte[] bytes = [1, 2, 3, 4];
@@ -445,7 +447,7 @@ public class GeminiInputProcessorTests
         var completed = result.Should().BeOfType<ProcessingResult.Completed>().Which;
         completed.Actions.Should().Equal(expectedAction);
         capturedCall.Should().NotBeNull();
-        capturedCall!.Name.Should().Be("add_transaction");
+        capturedCall!.Name.Should().Be("add_transactions");
         await fixture.Executor.Received(1).ExecuteToolCall(Arg.Any<FunctionCall>(), Arg.Any<CancellationToken>());
     }
 

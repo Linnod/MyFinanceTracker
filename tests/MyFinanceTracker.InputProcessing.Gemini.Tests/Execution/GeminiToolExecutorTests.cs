@@ -33,13 +33,13 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenAddTransactionCall_ShouldSendCreateTransactionRequest()
+    async Task ExecuteToolCall_WhenAddTransactionsCall_ShouldSendCreateTransactionRequest()
     {
         // arrange
         var transactionDate = new DateTime(2026, 8, 8, 14, 30, 0);
         var functionCall = new FunctionCall
         {
-            Name = GeminiToolDeclarationProvider.ToolNames.AddTransaction,
+            Name = GeminiToolDeclarationProvider.ToolNames.AddTransactions,
             Args = new Dictionary<string, object>
             {
                 ["type"] = "expense",
@@ -87,13 +87,13 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenAddTransactionCallWithoutDate_ShouldDefaultToCurrentDate()
+    async Task ExecuteToolCall_WhenAddTransactionsCallWithoutDate_ShouldDefaultToCurrentDate()
     {
         // arrange
         var expectedNow = timeProvider.GetLocalNow().DateTime;
         var functionCall = new FunctionCall
         {
-            Name = GeminiToolDeclarationProvider.ToolNames.AddTransaction,
+            Name = GeminiToolDeclarationProvider.ToolNames.AddTransactions,
             Args = new Dictionary<string, object>
             {
                 ["type"] = "expense",
@@ -134,12 +134,12 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenAddTransactionCallWithoutAmounts_ShouldSendRequestWithEmptyItemsAndReturnInvalidInput()
+    async Task ExecuteToolCall_WhenAddTransactionsCallWithoutAmounts_ShouldSendRequestWithEmptyItemsAndReturnInvalidInput()
     {
         // arrange
         var functionCall = new FunctionCall
         {
-            Name = GeminiToolDeclarationProvider.ToolNames.AddTransaction,
+            Name = GeminiToolDeclarationProvider.ToolNames.AddTransactions,
             Args = new Dictionary<string, object>
             {
                 ["type"] = "expense",
