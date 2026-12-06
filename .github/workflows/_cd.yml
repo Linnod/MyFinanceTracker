@@ -44,8 +44,6 @@ on:
         required: true
       GOOGLE_CREDENTIALS_JSON:
         required: true
-      APPLICATIONINSIGHTS_CONNECTION_STRING:
-        required: false
 
 jobs:
   deploy:
@@ -89,7 +87,6 @@ jobs:
           SECRET_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SECRET_GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
           SECRET_GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
-          SECRET_APPLICATIONINSIGHTS_CONNECTION_STRING: ${{ secrets.APPLICATIONINSIGHTS_CONNECTION_STRING }}
           CONTAINER_NAME: ${{ inputs.container_name }}
           DOTNET_ENVIRONMENT: ${{ inputs.dotnet_environment }}
           IMAGE_TAG: ${{ env.IMAGE_TAG }}
