@@ -1,10 +1,10 @@
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using MyFinanceTracker.Interactions.Telegram;
 using MyFinanceTracker.Infrastructure.Persistence;
-using MyFinanceTracker.UseCases;
 using MyFinanceTracker.InputProcessing.Gemini;
-using Microsoft.Extensions.DependencyInjection;
+using MyFinanceTracker.Interactions.Telegram;
+using MyFinanceTracker.UseCases;
 
 var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
 {

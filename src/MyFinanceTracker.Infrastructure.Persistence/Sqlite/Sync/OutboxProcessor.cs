@@ -4,10 +4,10 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using MyFinanceTracker.Common.Notifications;
 using MyFinanceTracker.Infrastructure.Persistence.Repositories;
-using MyFinanceTracker.Infrastructure.Persistence.Sqlite.Options;
 using MyFinanceTracker.Infrastructure.Persistence.Sqlite.Data;
 using MyFinanceTracker.Infrastructure.Persistence.Sqlite.Entities;
 using MyFinanceTracker.Infrastructure.Persistence.Sqlite.Models;
+using MyFinanceTracker.Infrastructure.Persistence.Sqlite.Options;
 using MyFinanceTracker.Infrastructure.Persistence.Sqlite.Sync.Exceptions;
 
 namespace MyFinanceTracker.Infrastructure.Persistence.Sqlite.Sync;

@@ -215,7 +215,10 @@ public class GeminiInputProcessorTests
         using var fixture = new Fixture();
         using var cancellation = new CancellationTokenSource();
         if (cancelled)
+        {
             cancellation.Cancel();
+        }
+
         Exception exception = cancelled
             ? new OperationCanceledException(cancellation.Token)
             : new InvalidOperationException("Prompt failure");
@@ -480,7 +483,9 @@ public class GeminiInputProcessorTests
         public async Task<ProcessingResult> Handle(bool audio, CancellationToken ct = default)
         {
             if (!audio)
+            {
                 return await Processor.Handle(new Input.Text("coffee 5"), ct);
+            }
 
             return await Processor.Handle(new Input.Audio([1, 2, 3], "audio/ogg"), ct);
         }

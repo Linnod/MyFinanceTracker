@@ -7,3 +7,66 @@ insert_final_newline = true
 
 [*.{bat,cmd}]
 end_of_line = crlf
+
+[*.cs]
+# Indentation and braces
+indent_style = space
+indent_size = 4
+csharp_new_line_before_open_brace = all
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+
+# Usings and namespaces
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+csharp_using_directive_placement = outside_namespace:warning
+csharp_style_namespace_declarations = file_scoped:warning
+
+# Braces, qualification, and modifier order
+csharp_prefer_braces = true:warning
+csharp_preferred_modifier_order = public,private,protected,internal,file,static,extern,new,virtual,abstract,sealed,override,readonly,unsafe,required,volatile,async:warning
+dotnet_style_qualification_for_field = false:warning
+dotnet_style_qualification_for_property = false:warning
+dotnet_style_qualification_for_method = false:warning
+dotnet_style_qualification_for_event = false:warning
+
+# var and modern C# idioms
+csharp_style_var_for_built_in_types = true:warning
+csharp_style_var_when_type_is_apparent = true:warning
+csharp_style_var_elsewhere = true:silent
+csharp_style_implicit_object_creation_when_type_is_apparent = true:warning
+csharp_style_prefer_primary_constructors = true:warning
+dotnet_style_prefer_collection_expression = when_types_exactly_match:warning
+
+# Naming rules (IDE1006)
+dotnet_diagnostic.IDE1006.severity = warning
+
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_symbols.interfaces.applicable_accessibilities = *
+dotnet_naming_style.interface_pascal_case.capitalization = pascal_case
+dotnet_naming_style.interface_pascal_case.required_prefix = I
+dotnet_naming_rule.interfaces_must_be_i_pascal_case.symbols = interfaces
+dotnet_naming_rule.interfaces_must_be_i_pascal_case.style = interface_pascal_case
+dotnet_naming_rule.interfaces_must_be_i_pascal_case.severity = warning
+
+dotnet_naming_symbols.private_static_fields.applicable_kinds = field
+dotnet_naming_symbols.private_static_fields.applicable_accessibilities = private
+dotnet_naming_symbols.private_static_fields.required_modifiers = static
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+dotnet_naming_rule.private_static_pascal_case.symbols = private_static_fields
+dotnet_naming_rule.private_static_pascal_case.style = pascal_case
+dotnet_naming_rule.private_static_pascal_case.severity = warning
+
+dotnet_naming_symbols.private_instance_fields.applicable_kinds = field
+dotnet_naming_symbols.private_instance_fields.applicable_accessibilities = private
+dotnet_naming_style.camel_case.capitalization = camel_case
+dotnet_naming_rule.private_fields_camel_case.symbols = private_instance_fields
+dotnet_naming_rule.private_fields_camel_case.style = camel_case
+dotnet_naming_rule.private_fields_camel_case.severity = warning
+
+# File-specific overrides
+[**/Migrations/*.cs]
+generated_code = true
+
+[*.Logging.cs]
+csharp_using_directive_placement = outside_namespace:none

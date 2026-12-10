@@ -9,7 +9,7 @@ namespace MyFinanceTracker.Interactions.Telegram.Tests;
 
 public sealed class TelegramInputBuilderTests
 {
-    private static readonly byte[] downloadedBytes = [10, 20, 30];
+    private static readonly byte[] DownloadedBytes = [10, 20, 30];
 
     private readonly ITelegramBotClient botClient = Substitute.For<ITelegramBotClient>();
 
@@ -19,7 +19,7 @@ public sealed class TelegramInputBuilderTests
             .Returns(new TGFile { FilePath = "voice/file.oga" });
 
         botClient.When(x => x.DownloadFile(Arg.Any<string>(), Arg.Any<Stream>(), Arg.Any<CancellationToken>()))
-            .Do(call => call.ArgAt<Stream>(1).Write(downloadedBytes));
+            .Do(call => call.ArgAt<Stream>(1).Write(DownloadedBytes));
     }
 
     [Fact]
@@ -140,7 +140,7 @@ public sealed class TelegramInputBuilderTests
 
         // assert
         var audioInput = result.Should().BeOfType<Input.Audio>().Which;
-        audioInput.Data.Should().Equal(downloadedBytes);
+        audioInput.Data.Should().Equal(DownloadedBytes);
         audioInput.ContentType.Should().Be("audio/ogg");
         audioInput.Caption.Should().BeNull();
         audioInput.Context.Should().Be("22222222-2222-2222-2222-222222222222");
@@ -162,7 +162,7 @@ public sealed class TelegramInputBuilderTests
 
         // assert
         var audioInput = result.Should().BeOfType<Input.Audio>().Which;
-        audioInput.Data.Should().Equal(downloadedBytes);
+        audioInput.Data.Should().Equal(DownloadedBytes);
         audioInput.ContentType.Should().Be("audio/ogg");
         audioInput.Caption.Should().Be("Voice caption");
         audioInput.Context.Should().Be("Quoted text");
@@ -184,7 +184,7 @@ public sealed class TelegramInputBuilderTests
 
         // assert
         var imageInput = result.Should().BeOfType<Input.Image>().Which;
-        imageInput.Data.Should().Equal(downloadedBytes);
+        imageInput.Data.Should().Equal(DownloadedBytes);
         imageInput.ContentType.Should().Be("image/jpeg");
         imageInput.Caption.Should().Be("Groceries yesterday");
         imageInput.Context.Should().Be("Previous total: 100");
@@ -236,7 +236,7 @@ public sealed class TelegramInputBuilderTests
 
         // assert
         var documentInput = result.Should().BeOfType<Input.Document>().Which;
-        documentInput.Data.Should().Equal(downloadedBytes);
+        documentInput.Data.Should().Equal(DownloadedBytes);
         documentInput.ContentType.Should().Be("application/pdf");
         documentInput.Caption.Should().BeNull();
         documentInput.Context.Should().BeNull();
@@ -264,7 +264,7 @@ public sealed class TelegramInputBuilderTests
 
         // assert
         var documentInput = result.Should().BeOfType<Input.Document>().Which;
-        documentInput.Data.Should().Equal(downloadedBytes);
+        documentInput.Data.Should().Equal(DownloadedBytes);
         documentInput.ContentType.Should().Be("application/pdf");
         documentInput.Caption.Should().Be("Monthly statement");
         documentInput.Context.Should().Be(expectedContext);
@@ -284,7 +284,7 @@ public sealed class TelegramInputBuilderTests
 
         // assert
         var documentInput = result.Should().BeOfType<Input.Document>().Which;
-        documentInput.Data.Should().Equal(downloadedBytes);
+        documentInput.Data.Should().Equal(DownloadedBytes);
         documentInput.ContentType.Should().Be("application/pdf");
     }
 
@@ -308,7 +308,7 @@ public sealed class TelegramInputBuilderTests
 
         // assert
         var documentInput = result.Should().BeOfType<Input.Document>().Which;
-        documentInput.Data.Should().Equal(downloadedBytes);
+        documentInput.Data.Should().Equal(DownloadedBytes);
         documentInput.ContentType.Should().Be("application/pdf");
     }
 
@@ -376,7 +376,7 @@ public sealed class TelegramInputBuilderTests
 
         // assert
         var documentInput = result.Should().BeOfType<Input.Document>().Which;
-        documentInput.Data.Should().Equal(downloadedBytes);
+        documentInput.Data.Should().Equal(DownloadedBytes);
         documentInput.ContentType.Should().Be("application/pdf");
     }
 

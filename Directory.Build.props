@@ -1,5 +1,6 @@
 <Project>
   <PropertyGroup>
     <Features>$(Features);runtime-async=on</Features>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
   </PropertyGroup>
 </Project>

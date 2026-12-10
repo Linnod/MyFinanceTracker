@@ -14,9 +14,8 @@
 ### 1. Naming
 - **NO `Async` suffix:** Do **NOT** append the `Async` suffix to asynchronous methods in project code (e.g., use `AddRange(...)`, `Get(...)`, `Handle(...)`, not `AddRangeAsync` or `GetAsync`).
   *(Note: standard third-party/BCL calls like `dbContext.SaveChangesAsync(ct)` or `semaphore.WaitAsync(ct)` keep their library names).*
-- **NO `_` prefix for private fields:** Private fields must be named in `camelCase` without a leading underscore (e.g., `private readonly IUserRepository userRepository;`, `private static readonly SemaphoreSlim semaphore = new(1, 1);`).
+- **NO `_` prefix for private fields:** Private instance fields must be named in `camelCase` without a leading underscore (e.g., `private readonly IUserRepository userRepository;`), while `private static readonly` and `private const` fields use `PascalCase` (e.g., `private static readonly SemaphoreSlim Semaphore = new(1, 1);`).
 - **Cancellation Tokens:** Always name the cancellation token parameter `ct` (e.g., `CancellationToken ct`).
-- **Interfaces:** Prefix with `I` (e.g., `ITransactionRepository`, `IDbContextFactory<SqliteDbContext>`).
 - **Test variables:** Always name the subject under test `sut` or specific repository name (e.g., `repository`, `sut`).
 
 ### 2. Language & Architecture Conventions
@@ -110,6 +109,6 @@ Do **NOT** flag the following behaviors as bugs or propose refactoring them unle
 - **Review before commit:** Before creating any commit, stop, summarize the changes, and confirm with the user.
 
 ### 4. Verification & Code Quality
-- **Verification:** Run `dotnet build` and `dotnet test` to verify changes before reporting completion.
+- **Verification:** Run `dotnet format --verify-no-changes`, `dotnet build`, and `dotnet test` to verify changes before reporting completion.
 - **Complete Implementations:** Never leave incomplete code, `// TODO: implement later`, or placeholder `throw new NotImplementedException()`.
 - **Preserve Documentation:** Do not delete existing comments or docstrings unless directly asked.

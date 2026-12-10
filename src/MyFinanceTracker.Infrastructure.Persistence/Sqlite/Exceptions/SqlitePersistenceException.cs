@@ -1,12 +1,8 @@
 namespace MyFinanceTracker.Infrastructure.Persistence.Sqlite.Exceptions;
 
-internal sealed class SqlitePersistenceException : Exception
+internal sealed class SqlitePersistenceException(string message, Exception? innerException = null)
+    : Exception(message, innerException)
 {
-    public SqlitePersistenceException(string message, Exception? innerException = null)
-        : base(message, innerException)
-    {
-    }
-
     public static SqlitePersistenceException CategoryNotFound(string categoryId) =>
         new($"Category with ID '{categoryId}' was not found.");
 
