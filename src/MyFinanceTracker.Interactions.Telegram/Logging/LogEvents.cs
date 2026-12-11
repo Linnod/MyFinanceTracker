@@ -31,4 +31,11 @@ internal static class LogEvents
 
         public const int SendFailed = SubBase + 1;
     }
+
+    public static class Client
+    {
+        private const int SubBase = Base + 3_000;
+
+        public const int RequestRetrying = SubBase + 1;
+    }
 }
