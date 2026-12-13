@@ -6,7 +6,7 @@ using Xunit;
 
 namespace MyFinanceTracker.UseCases.Tests.Transaction.Delete.Validation;
 
-public class DeleteTransactionsRequestValidatorTests
+public sealed class DeleteTransactionsRequestValidatorTests
 {
     private readonly DeleteTransactionsRequestValidator sut;
 

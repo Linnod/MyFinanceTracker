@@ -5,7 +5,7 @@ using MyFinanceTracker.UseCases.Category.Update.Validation;
 
 namespace MyFinanceTracker.UseCases.Tests.Category.Update.Validation;
 
-public class UpdateCategoryRequestValidatorTests
+public sealed class UpdateCategoryRequestValidatorTests
 {
     private readonly UpdateCategoryRequestValidator sut = new();
 

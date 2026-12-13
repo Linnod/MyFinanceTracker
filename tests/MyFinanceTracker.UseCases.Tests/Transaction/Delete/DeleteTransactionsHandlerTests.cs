@@ -5,7 +5,7 @@ using NSubstitute;
 
 namespace MyFinanceTracker.UseCases.Tests.Transaction.Delete;
 
-public class DeleteTransactionsHandlerTests
+public sealed class DeleteTransactionsHandlerTests
 {
     private readonly ITransactionRepository transactionRepository;
     private readonly DeleteTransactionsHandler sut;

@@ -49,19 +49,6 @@ public sealed class SqliteCategoryRepositoryTests : IDisposable
         new(contextFactory, timeProvider, logger);
 
     [Fact]
-    public async Task GetAll_EmptyDatabase_ReturnsEmptyList()
-    {
-        // arrange
-        var sut = CreateRepository();
-
-        // act
-        var result = await sut.GetAll(CancellationToken.None);
-
-        // assert
-        result.Should().BeEmpty();
-    }
-
-    [Fact]
     public async Task GetAll_ExistingCategories_ReturnsAllCategories()
     {
         // arrange

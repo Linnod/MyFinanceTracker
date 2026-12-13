@@ -6,7 +6,7 @@ using Xunit;
 
 namespace MyFinanceTracker.InputProcessing.Gemini.Tests.Parsing;
 
-public class ToolCallArgsTests
+public sealed class ToolCallArgsTests
 {
     private record TestArgs(
         string? CategoryId,
@@ -15,7 +15,7 @@ public class ToolCallArgsTests
         TransactionType? Type);
 
     [Fact]
-    void To_WhenArgsIsNull_ShouldReturnNull()
+    public void To_WhenArgsIsNull_ShouldReturnNull()
     {
         // arrange
         var sut = new ToolCallArgs(null);
@@ -28,7 +28,7 @@ public class ToolCallArgsTests
     }
 
     [Fact]
-    void To_WhenArgsIsEmpty_ShouldReturnNull()
+    public void To_WhenArgsIsEmpty_ShouldReturnNull()
     {
         // arrange
         var sut = new ToolCallArgs(new Dictionary<string, object>());
@@ -78,7 +78,7 @@ public class ToolCallArgsTests
     [InlineData("2026-08-08 14:30:00", 2026, 8, 8, 14, 30, 0)]
     [InlineData("2026-08-08T14:30", 2026, 8, 8, 14, 30, 0)]
     [InlineData("2026-08-08", 2026, 8, 8, 0, 0, 0)]
-    void To_FlexibleDateTimeFormats_ShouldBindCorrectly(string dateStr, int year, int month, int day, int hour, int minute, int second)
+    public void To_FlexibleDateTimeFormats_ShouldBindCorrectly(string dateStr, int year, int month, int day, int hour, int minute, int second)
     {
         // arrange
         using var jsonDoc = JsonDocument.Parse($$"""
@@ -105,7 +105,7 @@ public class ToolCallArgsTests
     [InlineData("")]
     [InlineData("not-a-date")]
     [InlineData("08/11/2026")]
-    void To_WhenInvalidDateFormatProvided_ShouldReturnNull(string invalidDate)
+    public void To_WhenInvalidDateFormatProvided_ShouldReturnNull(string invalidDate)
     {
         // arrange
         using var jsonDoc = JsonDocument.Parse($$"""
@@ -128,7 +128,7 @@ public class ToolCallArgsTests
     }
 
     [Fact]
-    void To_WhenNumbersArePassedAsStrings_ShouldBindNumbersCorrectly()
+    public void To_WhenNumbersArePassedAsStrings_ShouldBindNumbersCorrectly()
     {
         // arrange
         using var jsonDoc = JsonDocument.Parse("""
@@ -152,7 +152,7 @@ public class ToolCallArgsTests
     }
 
     [Fact]
-    void To_WhenAddTransactionsArgsHasMissingOrNullAmounts_ShouldDefaultAmountsToEmptyList()
+    public void To_WhenAddTransactionsArgsHasMissingOrNullAmounts_ShouldDefaultAmountsToEmptyList()
     {
         // arrange
         using var jsonDoc = JsonDocument.Parse("""

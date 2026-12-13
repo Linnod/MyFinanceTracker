@@ -5,7 +5,7 @@ using MyFinanceTracker.Infrastructure.Persistence.Models;
 
 namespace MyFinanceTracker.Infrastructure.Persistence.Tests.GoogleSheets.Mapping;
 
-public class GoogleSheetCategoryMapperTests
+public sealed class GoogleSheetCategoryMapperTests
 {
     private readonly GoogleSheetCategoryMapper sut = new();
 

@@ -3,13 +3,13 @@ using MyFinanceTracker.Domain.Exceptions;
 
 namespace MyFinanceTracker.Domain.Tests.Entities;
 
-public class TransactionTests
+public sealed class TransactionTests
 {
     private static Category CreateTestCategory() =>
         new("food", "Food");
 
     [Fact]
-    void Constructor_WithValidArguments_InitializesPropertiesCorrectly()
+    public void Constructor_WithValidArguments_InitializesPropertiesCorrectly()
     {
         // arrange
         var id = Guid.NewGuid();
@@ -32,7 +32,7 @@ public class TransactionTests
     }
 
     [Fact]
-    void Constructor_WithEmptyId_ThrowsDomainException()
+    public void Constructor_WithEmptyId_ThrowsDomainException()
     {
         // arrange
         var id = Guid.Empty;
@@ -47,7 +47,7 @@ public class TransactionTests
     }
 
     [Fact]
-    void Constructor_WithNullCategory_ThrowsDomainException()
+    public void Constructor_WithNullCategory_ThrowsDomainException()
     {
         // arrange
         var id = Guid.NewGuid();
@@ -64,7 +64,7 @@ public class TransactionTests
     [InlineData(0.0)]
     [InlineData(-1.0)]
     [InlineData(-100.50)]
-    void Constructor_WithNonPositiveAmount_ThrowsDomainException(decimal invalidAmount)
+    public void Constructor_WithNonPositiveAmount_ThrowsDomainException(decimal invalidAmount)
     {
         // arrange
         var id = Guid.NewGuid();
@@ -87,7 +87,7 @@ public class TransactionTests
     [Theory]
     [InlineData(10.123)]
     [InlineData(0.001)]
-    void Constructor_WithTooManyDecimalPlaces_ThrowsDomainException(decimal invalidAmount)
+    public void Constructor_WithTooManyDecimalPlaces_ThrowsDomainException(decimal invalidAmount)
     {
         // arrange
         var id = Guid.NewGuid();
@@ -111,7 +111,7 @@ public class TransactionTests
     [Theory]
     [InlineData(1899)]
     [InlineData(2101)]
-    void Constructor_WithInvalidDateYear_ThrowsDomainException(int invalidYear)
+    public void Constructor_WithInvalidDateYear_ThrowsDomainException(int invalidYear)
     {
         // arrange
         var id = Guid.NewGuid();

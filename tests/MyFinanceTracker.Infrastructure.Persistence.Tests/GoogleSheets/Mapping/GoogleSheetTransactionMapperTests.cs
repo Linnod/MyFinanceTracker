@@ -6,7 +6,7 @@ using MyFinanceTracker.Infrastructure.Persistence.Models;
 
 namespace MyFinanceTracker.Infrastructure.Persistence.Tests.GoogleSheets.Mapping;
 
-public class GoogleSheetTransactionMapperTests
+public sealed class GoogleSheetTransactionMapperTests
 {
     [Fact]
     public void MapToRow_ShouldFormatExpenseCorrectly()

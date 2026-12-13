@@ -7,7 +7,7 @@ using NSubstitute;
 
 namespace MyFinanceTracker.UseCases.Tests.Transaction.Get;
 
-public class GetTransactionsHandlerTests
+public sealed class GetTransactionsHandlerTests
 {
     private readonly ICategoryRepository categoryRepository;
     private readonly ITransactionRepository transactionRepository;

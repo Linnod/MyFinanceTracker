@@ -6,7 +6,7 @@ using MyFinanceTracker.UseCases.Transaction.Create.Validation;
 
 namespace MyFinanceTracker.UseCases.Tests.Transaction.Create.Validation;
 
-public class CreateTransactionsRequestValidatorTests
+public sealed class CreateTransactionsRequestValidatorTests
 {
     private readonly CreateTransactionsRequestValidator sut;
 
@@ -16,7 +16,7 @@ public class CreateTransactionsRequestValidatorTests
     }
 
     [Fact]
-    void Validate_RequestIsValid_ReturnsNoErrors()
+    public void Validate_RequestIsValid_ReturnsNoErrors()
     {
         // arrange
         var request = new CreateTransactionsRequest(
@@ -37,7 +37,7 @@ public class CreateTransactionsRequestValidatorTests
     }
 
     [Fact]
-    void Validate_ItemsEmpty_ReturnsRequiredError()
+    public void Validate_ItemsEmpty_ReturnsRequiredError()
     {
         // arrange
         var request = new CreateTransactionsRequest([]);
@@ -53,7 +53,7 @@ public class CreateTransactionsRequestValidatorTests
     [Theory]
     [InlineData(0)]
     [InlineData(-1)]
-    void Validate_AmountIsNotPositive_ReturnsMustBePositiveError(decimal amount)
+    public void Validate_AmountIsNotPositive_ReturnsMustBePositiveError(decimal amount)
     {
         // arrange
         var request = new CreateTransactionsRequest(
@@ -77,7 +77,7 @@ public class CreateTransactionsRequestValidatorTests
     [Theory]
     [InlineData(10.123)]
     [InlineData(0.001)]
-    void Validate_AmountHasTooManyDecimalPlaces_ReturnsTooManyDecimalPlacesError(decimal amount)
+    public void Validate_AmountHasTooManyDecimalPlaces_ReturnsTooManyDecimalPlacesError(decimal amount)
     {
         // arrange
         var request = new CreateTransactionsRequest(
@@ -103,7 +103,7 @@ public class CreateTransactionsRequestValidatorTests
     [InlineData("")]
     [InlineData(" ")]
     [InlineData(null)]
-    void Validate_CategoryIdIsEmpty_ReturnsCategoryRequiredError(string? categoryId)
+    public void Validate_CategoryIdIsEmpty_ReturnsCategoryRequiredError(string? categoryId)
     {
         // arrange
         var request = new CreateTransactionsRequest(
@@ -127,7 +127,7 @@ public class CreateTransactionsRequestValidatorTests
     [Theory]
     [InlineData(-1)]
     [InlineData(1)]
-    void Validate_DateOutOfRange_ReturnsError(int offset)
+    public void Validate_DateOutOfRange_ReturnsError(int offset)
     {
         // arrange
         var year = offset < 0

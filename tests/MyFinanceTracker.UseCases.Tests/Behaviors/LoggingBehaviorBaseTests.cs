@@ -4,7 +4,7 @@ using MyFinanceTracker.UseCases.Behaviors;
 
 namespace MyFinanceTracker.UseCases.Tests.Behaviors;
 
-public class LoggingBehaviorBaseTests
+public sealed class LoggingBehaviorBaseTests
 {
     private readonly TestLoggingBehavior sut = new();
 

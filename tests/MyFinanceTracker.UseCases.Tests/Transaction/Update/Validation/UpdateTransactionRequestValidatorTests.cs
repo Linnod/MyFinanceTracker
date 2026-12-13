@@ -6,7 +6,7 @@ using MyFinanceTracker.UseCases.Transaction.Update.Validation;
 
 namespace MyFinanceTracker.UseCases.Tests.Transaction.Update.Validation;
 
-public class UpdateTransactionRequestValidatorTests
+public sealed class UpdateTransactionRequestValidatorTests
 {
     private readonly UpdateTransactionRequestValidator sut = new();
 

@@ -51,8 +51,8 @@
   - If a test project does not reference FluentAssertions (e.g., `Domain.Tests`), use standard xUnit `Assert.*`. Do not add new package dependencies without explicit user request.
 - **Database Tests:** Use in-memory SQLite with `SqliteConnection("DataSource=:memory:")`, `context.Database.EnsureCreated()`, and `TestDbContextFactory`.
 - **Time Testing:** Inherit from `TimeProvider` (e.g., nested `FixedTimeProvider(DateTimeOffset utcNow) : TimeProvider`) instead of external mocking packages.
-- **Test Method Naming:** `Method_Scenario_ExpectedResult` (without `Async` suffix), for example:
-  `async Task AddRange_ValidTransactions_SavesToDatabaseAndOutbox()`
+- **Test Visibility & Naming:** Test classes must be `public sealed` and test methods must be explicitly `public`. Name test methods `Method_Scenario_ExpectedResult` (without `Async` suffix), for example:
+  `public async Task AddRange_ValidTransactions_SavesToDatabaseAndOutbox()`
 - **Structure:** Follow Arrange-Act-Assert with comments:
   ```csharp
   // arrange

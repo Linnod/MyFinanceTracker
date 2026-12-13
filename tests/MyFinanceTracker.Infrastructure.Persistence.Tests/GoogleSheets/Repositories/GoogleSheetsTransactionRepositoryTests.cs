@@ -13,7 +13,7 @@ using NSubstitute;
 
 namespace MyFinanceTracker.Infrastructure.Persistence.Tests.GoogleSheets.Repositories;
 
-public class GoogleSheetsTransactionRepositoryTests
+public sealed class GoogleSheetsTransactionRepositoryTests
 {
     private readonly GoogleSheetsOptions defaultOptions = new()
     {

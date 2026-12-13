@@ -7,7 +7,7 @@ using NSubstitute;
 
 namespace MyFinanceTracker.UseCases.Tests.Behaviors;
 
-public class ValidationBehaviorTests
+public sealed class ValidationBehaviorTests
 {
     private readonly IValidator<TestRequest> validator = Substitute.For<IValidator<TestRequest>>();
     private readonly List<IReadOnlyList<ValidationErrorItem>> createdErrorBatches = [];

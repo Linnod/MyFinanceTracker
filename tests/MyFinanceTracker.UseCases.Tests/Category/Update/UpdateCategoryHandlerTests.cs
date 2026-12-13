@@ -5,7 +5,7 @@ using NSubstitute;
 
 namespace MyFinanceTracker.UseCases.Tests.Category.Update;
 
-public class UpdateCategoryHandlerTests
+public sealed class UpdateCategoryHandlerTests
 {
     private readonly ICategoryRepository categoryRepository = Substitute.For<ICategoryRepository>();
     private readonly UpdateCategoryHandler sut;

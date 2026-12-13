@@ -3,10 +3,10 @@ using MyFinanceTracker.Domain.Exceptions;
 
 namespace MyFinanceTracker.Domain.Tests.Entities;
 
-public class CategoryTests
+public sealed class CategoryTests
 {
     [Fact]
-    void Constructor_WithValidArguments_InitializesPropertiesCorrectly()
+    public void Constructor_WithValidArguments_InitializesPropertiesCorrectly()
     {
         // arrange
         var id = "salary";
@@ -24,7 +24,7 @@ public class CategoryTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    void Constructor_WithArchivedFlag_InitializesIsArchivedCorrectly(bool isArchived)
+    public void Constructor_WithArchivedFlag_InitializesIsArchivedCorrectly(bool isArchived)
     {
         // arrange & act
         var category = new Category("salary", "Salary", isArchived);
@@ -37,7 +37,7 @@ public class CategoryTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData("   ")]
-    void Constructor_WithInvalidId_ThrowsDomainException(string? invalidId)
+    public void Constructor_WithInvalidId_ThrowsDomainException(string? invalidId)
     {
         // arrange
         var name = "Food";
@@ -54,7 +54,7 @@ public class CategoryTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData("   ")]
-    void Constructor_WithInvalidName_ThrowsDomainException(string? invalidName)
+    public void Constructor_WithInvalidName_ThrowsDomainException(string? invalidName)
     {
         // arrange
         var id = "food";

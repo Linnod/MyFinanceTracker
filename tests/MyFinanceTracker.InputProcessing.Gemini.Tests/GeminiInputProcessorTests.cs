@@ -17,7 +17,7 @@ using Xunit;
 
 namespace MyFinanceTracker.InputProcessing.Gemini.Tests;
 
-public class GeminiInputProcessorTests
+public sealed class GeminiInputProcessorTests
 {
     [Fact]
     public async Task Handle_Text_SendsTextWithSystemInstructionAndTools()

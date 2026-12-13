@@ -6,7 +6,7 @@ using NSubstitute;
 
 namespace MyFinanceTracker.UseCases.Tests.Transaction.Create;
 
-public class CreateTransactionsHandlerTests
+public sealed class CreateTransactionsHandlerTests
 {
     private readonly ICategoryRepository categoryRepository;
     private readonly ITransactionRepository transactionRepository;
@@ -20,7 +20,7 @@ public class CreateTransactionsHandlerTests
     }
 
     [Fact]
-    async Task Handle_CategoryExists_CreatesTransactionAndReturnsSuccess()
+    public async Task Handle_CategoryExists_CreatesTransactionAndReturnsSuccess()
     {
         // arrange
         var category = new Domain.Entities.Category("food", "Food");
@@ -72,7 +72,7 @@ public class CreateTransactionsHandlerTests
     }
 
     [Fact]
-    async Task Handle_EmptyCategoryId_ReturnsValidationError()
+    public async Task Handle_EmptyCategoryId_ReturnsValidationError()
     {
         // arrange
         var request = new CreateTransactionsRequest(
@@ -110,7 +110,7 @@ public class CreateTransactionsHandlerTests
     }
 
     [Fact]
-    async Task Handle_CategoryDoesNotExist_ReturnsValidationError()
+    public async Task Handle_CategoryDoesNotExist_ReturnsValidationError()
     {
         // arrange
         categoryRepository
@@ -152,7 +152,7 @@ public class CreateTransactionsHandlerTests
     }
 
     [Fact]
-    async Task Handle_CategoryIsArchived_ReturnsValidationError()
+    public async Task Handle_CategoryIsArchived_ReturnsValidationError()
     {
         // arrange
         var archivedCategory = new Domain.Entities.Category("food", "Food", isArchived: true);
@@ -190,7 +190,7 @@ public class CreateTransactionsHandlerTests
     }
 
     [Fact]
-    async Task Handle_OneItemIsInvalid_DoesNotCreateAnyTransactions()
+    public async Task Handle_OneItemIsInvalid_DoesNotCreateAnyTransactions()
     {
         // arrange
         var category = new Domain.Entities.Category("food", "Food");

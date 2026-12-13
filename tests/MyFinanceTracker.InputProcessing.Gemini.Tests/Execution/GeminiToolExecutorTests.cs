@@ -20,7 +20,7 @@ using Xunit;
 
 namespace MyFinanceTracker.InputProcessing.Gemini.Tests.Execution;
 
-public class GeminiToolExecutorTests
+public sealed class GeminiToolExecutorTests
 {
     private static readonly DateTimeOffset FixedNow = new(2026, 8, 8, 12, 0, 0, TimeSpan.Zero);
     private readonly ILogger<GeminiToolExecutor> loggerMock = Substitute.For<ILogger<GeminiToolExecutor>>();
@@ -34,7 +34,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenAddTransactionsCall_ShouldSendCreateTransactionRequest()
+    public async Task ExecuteToolCall_WhenAddTransactionsCall_ShouldSendCreateTransactionRequest()
     {
         // arrange
         var transactionDate = new DateTime(2026, 8, 8, 14, 30, 0);
@@ -88,7 +88,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenAddTransactionsCallWithoutDate_ShouldDefaultToCurrentDate()
+    public async Task ExecuteToolCall_WhenAddTransactionsCallWithoutDate_ShouldDefaultToCurrentDate()
     {
         // arrange
         var expectedNow = timeProvider.GetLocalNow().DateTime;
@@ -135,7 +135,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenAddTransactionsCallWithoutAmounts_ShouldSendRequestWithEmptyItemsAndReturnInvalidInput()
+    public async Task ExecuteToolCall_WhenAddTransactionsCallWithoutAmounts_ShouldSendRequestWithEmptyItemsAndReturnInvalidInput()
     {
         // arrange
         var functionCall = new FunctionCall
@@ -172,7 +172,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenGetTransactionsCall_ShouldSendGetTransactionsRequest()
+    public async Task ExecuteToolCall_WhenGetTransactionsCall_ShouldSendGetTransactionsRequest()
     {
         // arrange
         var fromDate = new DateTime(2026, 8, 1, 0, 0, 0);
@@ -235,7 +235,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenGetTransactionsCallWithLimit_ShouldSendGetTransactionsRequestWithTake()
+    public async Task ExecuteToolCall_WhenGetTransactionsCallWithLimit_ShouldSendGetTransactionsRequestWithTake()
     {
         // arrange
         var fromDate = new DateTime(2026, 8, 1, 0, 0, 0);
@@ -276,7 +276,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenGetTransactionsCallHasMissingDates_ShouldReturnInvalidInput()
+    public async Task ExecuteToolCall_WhenGetTransactionsCallHasMissingDates_ShouldReturnInvalidInput()
     {
         // arrange
         var functionCall = new FunctionCall
@@ -300,7 +300,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenDeleteTransactionsCall_ShouldSendDeleteTransactionsRequest()
+    public async Task ExecuteToolCall_WhenDeleteTransactionsCall_ShouldSendDeleteTransactionsRequest()
     {
         // arrange
         var id1 = Guid.NewGuid();
@@ -336,7 +336,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenUpdateTransactionCall_ShouldSendUpdateTransactionRequest()
+    public async Task ExecuteToolCall_WhenUpdateTransactionCall_ShouldSendUpdateTransactionRequest()
     {
         // arrange
         var txId = Guid.NewGuid();
@@ -388,7 +388,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenDeleteTransactionsCallWithInvalidId_ShouldReturnValidationErrorWithoutSendingRequest()
+    public async Task ExecuteToolCall_WhenDeleteTransactionsCallWithInvalidId_ShouldReturnValidationErrorWithoutSendingRequest()
     {
         // arrange
         var functionCall = new FunctionCall
@@ -415,7 +415,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenUpdateTransactionCallWithInvalidId_ShouldReturnValidationErrorWithoutSendingRequest()
+    public async Task ExecuteToolCall_WhenUpdateTransactionCallWithInvalidId_ShouldReturnValidationErrorWithoutSendingRequest()
     {
         // arrange
         var functionCall = new FunctionCall
@@ -444,7 +444,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenCreateCategoryCall_ShouldSendCreateCategoryRequest()
+    public async Task ExecuteToolCall_WhenCreateCategoryCall_ShouldSendCreateCategoryRequest()
     {
         // arrange
         var functionCall = new FunctionCall
@@ -476,7 +476,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenCreateCategoryCallWithNullArgs_ShouldReturnFailure()
+    public async Task ExecuteToolCall_WhenCreateCategoryCallWithNullArgs_ShouldReturnFailure()
     {
         // arrange
         var functionCall = new FunctionCall
@@ -494,7 +494,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenUpdateCategoryCall_ShouldSendUpdateCategoryRequest()
+    public async Task ExecuteToolCall_WhenUpdateCategoryCall_ShouldSendUpdateCategoryRequest()
     {
         // arrange
         var functionCall = new FunctionCall
@@ -525,7 +525,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenUpdateCategoryCallWithIsArchived_ShouldSendUpdateCategoryRequest()
+    public async Task ExecuteToolCall_WhenUpdateCategoryCallWithIsArchived_ShouldSendUpdateCategoryRequest()
     {
         // arrange
         var functionCall = new FunctionCall
@@ -556,7 +556,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenUpdateCategoryCallWithNullArgs_ShouldReturnFailure()
+    public async Task ExecuteToolCall_WhenUpdateCategoryCallWithNullArgs_ShouldReturnFailure()
     {
         // arrange
         var functionCall = new FunctionCall
@@ -574,7 +574,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenGetTransactionByIdCall_ShouldSendGetTransactionByIdRequest()
+    public async Task ExecuteToolCall_WhenGetTransactionByIdCall_ShouldSendGetTransactionByIdRequest()
     {
         // arrange
         var txId = Guid.NewGuid();
@@ -611,7 +611,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenGetTransactionByIdCallWithInvalidId_ShouldReturnValidationErrorWithoutSendingRequest()
+    public async Task ExecuteToolCall_WhenGetTransactionByIdCallWithInvalidId_ShouldReturnValidationErrorWithoutSendingRequest()
     {
         // arrange
         var functionCall = new FunctionCall
@@ -636,7 +636,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenGetTransactionByIdCallWithNullArgs_ShouldReturnFailure()
+    public async Task ExecuteToolCall_WhenGetTransactionByIdCallWithNullArgs_ShouldReturnFailure()
     {
         // arrange
         var functionCall = new FunctionCall
@@ -654,7 +654,7 @@ public class GeminiToolExecutorTests
     }
 
     [Fact]
-    async Task ExecuteToolCall_WhenGetBalanceCall_ShouldSendGetBalanceRequest()
+    public async Task ExecuteToolCall_WhenGetBalanceCall_ShouldSendGetBalanceRequest()
     {
         // arrange
         var functionCall = new FunctionCall
