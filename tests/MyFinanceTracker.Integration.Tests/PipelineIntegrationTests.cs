@@ -10,6 +10,7 @@ using MyFinanceTracker.UseCases.Category.Update;
 using MyFinanceTracker.UseCases.Transaction.Create;
 using MyFinanceTracker.UseCases.Transaction.Delete;
 using MyFinanceTracker.UseCases.Transaction.Get;
+using MyFinanceTracker.UseCases.Transaction.GetBalance;
 using MyFinanceTracker.UseCases.Transaction.GetById;
 using MyFinanceTracker.UseCases.Transaction.Update;
 
@@ -358,5 +359,49 @@ public sealed class PipelineIntegrationTests
             "food",
             "-32.45",
             "Supermarket receipt");
+    }
+
+    [Fact]
+    public async Task ProcessInput_GetBalanceAfterIncomesAndExpenses_ReturnsAccurateBalanceAndBreakdown()
+    {
+        // arrange
+        await using var fixture = new IntegrationTestFixture();
+        fixture.SheetsClient.SeedCategory("salary", "Salary", isArchived: false);
+        fixture.SheetsClient.SeedCategory("food", "Food", isArchived: false);
+        await fixture.InitializeDatabase();
+
+        fixture.GeminiHandler.EnqueueFunctionCall("add_transactions", new
+        {
+            type = "income",
+            amounts = new[] { 2500.50m },
+            categoryId = "salary",
+            date = "2026-11-01T10:00:00",
+            note = "Salary"
+        });
+        await fixture.SendInput(new Input.Text("salary 2500.50"));
+
+        fixture.GeminiHandler.EnqueueFunctionCall("add_transactions", new
+        {
+            type = "expense",
+            amounts = new[] { 120.25m, 30.10m },
+            categoryId = "food",
+            date = "2026-11-02T14:00:00",
+            note = "Groceries"
+        });
+        await fixture.SendInput(new Input.Text("groceries 120.25 and 30.10"));
+
+        fixture.GeminiHandler.EnqueueFunctionCall("get_balance", new { });
+
+        // act
+        var result = await fixture.SendInput(new Input.Text("balance"));
+
+        // assert
+        var completed = result.Should().BeOfType<ProcessingResult.Completed>().Subject;
+        var balanceResponse = completed.Actions.Should().ContainSingle()
+            .Which.Should().BeOfType<GetBalanceResponse.Success>().Subject;
+
+        balanceResponse.TotalIncome.Should().Be(2500.50m);
+        balanceResponse.TotalExpense.Should().Be(150.35m);
+        balanceResponse.Balance.Should().Be(2350.15m);
     }
 }

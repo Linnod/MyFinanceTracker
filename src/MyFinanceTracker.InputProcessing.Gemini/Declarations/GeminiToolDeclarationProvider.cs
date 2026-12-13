@@ -183,6 +183,11 @@ internal sealed class GeminiToolDeclarationProvider : IGeminiToolDeclarationProv
                 },
                 new FunctionDeclaration
                 {
+                    Name = ToolNames.GetBalance,
+                    Description = "Calculate the overall balance, total income, and total expenses across all recorded transactions."
+                },
+                new FunctionDeclaration
+                {
                     Name = ToolNames.ListCategories,
                     Description = "List all available categories."
                 },
@@ -250,6 +255,7 @@ internal sealed class GeminiToolDeclarationProvider : IGeminiToolDeclarationProv
         public const string UpdateTransaction = "update_transaction";
         public const string GetTransactions = "get_transactions";
         public const string GetTransactionById = "get_transaction_by_id";
+        public const string GetBalance = "get_balance";
         public const string ListCategories = "list_categories";
         public const string CreateCategory = "create_category";
         public const string UpdateCategory = "update_category";

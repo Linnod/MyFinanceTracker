@@ -12,6 +12,7 @@ using MyFinanceTracker.UseCases.Category.Update;
 using MyFinanceTracker.UseCases.Transaction.Create;
 using MyFinanceTracker.UseCases.Transaction.Delete;
 using MyFinanceTracker.UseCases.Transaction.Get;
+using MyFinanceTracker.UseCases.Transaction.GetBalance;
 using MyFinanceTracker.UseCases.Transaction.GetById;
 using MyFinanceTracker.UseCases.Transaction.Update;
 using NSubstitute;
@@ -650,6 +651,33 @@ public class GeminiToolExecutorTests
         // assert
         response.Should().BeOfType<GetTransactionByIdResponse.Failure>();
         await sender.DidNotReceive().Send(Arg.Any<GetTransactionByIdRequest>(), Arg.Any<CancellationToken>());
+    }
+
+    [Fact]
+    async Task ExecuteToolCall_WhenGetBalanceCall_ShouldSendGetBalanceRequest()
+    {
+        // arrange
+        var functionCall = new FunctionCall
+        {
+            Name = GeminiToolDeclarationProvider.ToolNames.GetBalance,
+            Args = null
+        };
+
+        sender.Send(Arg.Any<GetBalanceRequest>(), Arg.Any<CancellationToken>())
+            .Returns(new GetBalanceResponse.Success(1250.50m, 5000.00m, 3749.50m));
+
+        // act
+        var response = await executor.ExecuteToolCall(functionCall, CancellationToken.None);
+
+        // assert
+        var success = response.Should().BeOfType<GetBalanceResponse.Success>().Subject;
+        success.Balance.Should().Be(1250.50m);
+        success.TotalIncome.Should().Be(5000.00m);
+        success.TotalExpense.Should().Be(3749.50m);
+
+        await sender.Received(1).Send(
+            Arg.Any<GetBalanceRequest>(),
+            Arg.Any<CancellationToken>());
     }
 
     private sealed class FixedTimeProvider(DateTimeOffset utcNow) : TimeProvider

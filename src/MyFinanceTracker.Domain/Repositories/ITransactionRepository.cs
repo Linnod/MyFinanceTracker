@@ -12,4 +12,6 @@ public interface ITransactionRepository
     Task Update(Transaction transaction, CancellationToken ct);
 
     Task<PagedResult<Transaction>> Get(TransactionFilter filter, CancellationToken ct);
+
+    Task<IReadOnlyList<Transaction>> GetAll(CancellationToken ct);
 }

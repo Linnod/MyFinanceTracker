@@ -464,6 +464,43 @@ public sealed class SqliteTransactionRepositoryTests : IDisposable
             .WithMessage($"*{nonExistentTx.Id}*");
     }
 
+    [Fact]
+    public async Task GetAll_WithTransactions_ReturnsAllTransactionsWithCategories()
+    {
+        // arrange
+        var repository = CreateRepository();
+        var tx1 = new Transaction(
+            Guid.NewGuid(),
+            TransactionType.Income,
+            salaryCategory,
+            2500.50m,
+            new DateTime(2026, 11, 1, 9, 0, 0),
+            "Salary");
+        var tx2 = new Transaction(
+            Guid.NewGuid(),
+            TransactionType.Expense,
+            foodCategory,
+            45.75m,
+            new DateTime(2026, 11, 2, 13, 15, 0),
+            "Groceries");
+        var tx3 = new Transaction(
+            Guid.NewGuid(),
+            TransactionType.Expense,
+            transportCategory,
+            12.30m,
+            new DateTime(2026, 11, 3, 18, 45, 0),
+            null);
+
+        await repository.AddRange([tx1, tx2, tx3], CancellationToken.None);
+
+        // act
+        var result = await repository.GetAll(CancellationToken.None);
+
+        // assert
+        result.Should().HaveCount(3);
+        result.Should().BeEquivalentTo([tx1, tx2, tx3]);
+    }
+
     private sealed class TestDbContextFactory(DbContextOptions<SqliteDbContext> options) : IDbContextFactory<SqliteDbContext>
     {
         public SqliteDbContext CreateDbContext() => new(options);

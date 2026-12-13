@@ -20,6 +20,8 @@ using MyFinanceTracker.UseCases.Transaction.Delete.Validation;
 using MyFinanceTracker.UseCases.Transaction.Get;
 using MyFinanceTracker.UseCases.Transaction.Get.Behaviors;
 using MyFinanceTracker.UseCases.Transaction.Get.Validation;
+using MyFinanceTracker.UseCases.Transaction.GetBalance;
+using MyFinanceTracker.UseCases.Transaction.GetBalance.Behaviors;
 using MyFinanceTracker.UseCases.Transaction.GetById;
 using MyFinanceTracker.UseCases.Transaction.GetById.Behaviors;
 using MyFinanceTracker.UseCases.Transaction.GetById.Validation;
@@ -48,6 +50,7 @@ public static class DependencyInjection
             .AddTransactionCreate()
             .AddTransactionDelete()
             .AddTransactionGet()
+            .AddTransactionGetBalance()
             .AddTransactionGetById()
             .AddTransactionUpdate();
     }
@@ -83,6 +86,14 @@ public static class DependencyInjection
             .AddScoped<IValidator<GetTransactionsRequest>, GetTransactionsRequestValidator>()
             .AddValidationBehavior<GetTransactionsRequest, GetTransactionsResponse>(
                 errors => new GetTransactionsResponse.ValidationError(errors));
+    }
+
+    private static IServiceCollection AddTransactionGetBalance(this IServiceCollection services)
+    {
+        return services
+            .AddTransient<
+                IPipelineBehavior<GetBalanceRequest, GetBalanceResponse>,
+                GetBalanceLoggingBehavior>();
     }
 
     private static IServiceCollection AddTransactionGetById(this IServiceCollection services)

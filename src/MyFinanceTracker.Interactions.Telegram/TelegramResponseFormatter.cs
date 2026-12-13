@@ -11,6 +11,7 @@ using MyFinanceTracker.UseCases.Category.Update;
 using MyFinanceTracker.UseCases.Transaction.Create;
 using MyFinanceTracker.UseCases.Transaction.Delete;
 using MyFinanceTracker.UseCases.Transaction.Get;
+using MyFinanceTracker.UseCases.Transaction.GetBalance;
 using MyFinanceTracker.UseCases.Transaction.GetById;
 using MyFinanceTracker.UseCases.Transaction.Update;
 
@@ -108,6 +109,10 @@ internal static class TelegramResponseFormatter
                 AppendFoundById(sb, found);
                 break;
 
+            case GetBalanceResponse.Success balance:
+                AppendBalance(sb, balance);
+                break;
+
             case ListCategoriesResponse.Success categories:
                 AppendCategories(sb, categories);
                 break;
@@ -174,6 +179,17 @@ internal static class TelegramResponseFormatter
         sb.AppendLine("<b>Transaction</b>");
         sb.AppendLine();
         AppendTransaction(sb, found.Transaction);
+    }
+
+    private static void AppendBalance(StringBuilder sb, GetBalanceResponse.Success balance)
+    {
+        var incomeSign = balance.TotalIncome > 0 ? "+" : string.Empty;
+        var expenseSign = balance.TotalExpense > 0 ? "-" : string.Empty;
+
+        sb.AppendLine($"<b>Balance: {balance.Balance:0.00}</b>");
+        sb.AppendLine();
+        sb.AppendLine($"Income: {incomeSign}{balance.TotalIncome:0.00}");
+        sb.AppendLine($"Expenses: {expenseSign}{balance.TotalExpense:0.00}");
     }
 
     private static void AppendCategories(StringBuilder sb, ListCategoriesResponse.Success categories)

@@ -88,6 +88,9 @@ Do **NOT** flag the following behaviors as bugs or propose refactoring them unle
    - `GeminiInputProcessor` is stateless (no conversation history) and executes tool calls in a single turn without sending tool outputs back to Gemini (responses are formatted deterministically by `TelegramResponseFormatter`). Multiple tool calls in a single turn execute sequentially without a cross-request database transaction.
 6. **Wall-Clock Local `DateTime` for Transactions:**
    - `Transaction.Date` intentionally uses `DateTime` representing user local time (`timeProvider.GetLocalNow().DateTime`, serialized as `yyyy-MM-dd HH:mm:ss` in Sheets), while system audit timestamps (`CreatedAtUtc`, `FailedAtUtc`) use UTC `DateTimeOffset`. Do not convert `Transaction.Date` to UTC or `DateTimeOffset`.
+7. **In-Memory Balance Calculation via `GetAll`:**
+   - `GetBalanceHandler` intentionally loads all transactions via `ITransactionRepository.GetAll` (including `Category`) and computes totals/balance in memory rather than adding repository-level aggregation methods or custom projection DTOs.
+   - Because this is a single-user personal tracker with a small transaction volume and SQLite stores `decimal` `Amount` values as `TEXT` (making native SQL `SUM` unsupported without losing precision or changing schema), keeping the repository simple and computing aggregates in the use case is an intentional KISS trade-off.
 
 ---
 

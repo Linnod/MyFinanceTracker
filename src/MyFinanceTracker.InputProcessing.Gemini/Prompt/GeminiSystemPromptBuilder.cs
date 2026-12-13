@@ -60,6 +60,7 @@ internal sealed class GeminiSystemPromptBuilder(
                 - If the text or voice message contains a clarification, description, store name, service name, or occasion in addition to the category and amount (e.g. "300 kids Alice's bday", "22 subscriptions Netflix", "15 cafe burgers"), pass this clarification into `note` (e.g. "Alice's bday", "Netflix", "burgers").
                 - When the input is an image or document/PDF (receipt, invoice, banking screenshot, or bank statement), record ONLY the store, merchant, or counterparty name in `note` (plus user caption clarification if present). Do NOT include banking or technical details such as masked card numbers, authorization codes, IBAN, BIC, reference IDs, or addresses.
                 - If the user provides only the amount and category without additional details (e.g. "50 groceries"), leave `note` empty (`null`). NEVER duplicate the category name into `note`.
+            14. If the user asks for their current balance, total balance, or overall financial balance (e.g. "balance", "баланс", "what's my balance", "how much money do I have"), call `get_balance` (do NOT require a date or time period and do NOT call `get_transactions`).
             """;
     }
 

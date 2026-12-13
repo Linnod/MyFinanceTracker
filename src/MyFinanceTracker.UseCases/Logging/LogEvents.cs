@@ -57,6 +57,15 @@ public static class LogEvents
             public const int ValidationFailed = SubBase + 3;
             public const int CriticalError = SubBase + 4;
         }
+
+        public static class GetBalance
+        {
+            private const int SubBase = Base + 5_000;
+
+            public const int Starting = SubBase + 1;
+            public const int Completed = SubBase + 2;
+            public const int CriticalError = SubBase + 3;
+        }
     }
 
     public static class Categories

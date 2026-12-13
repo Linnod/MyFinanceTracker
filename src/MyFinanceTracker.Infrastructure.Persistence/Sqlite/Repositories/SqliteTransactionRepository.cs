@@ -182,6 +182,20 @@ internal sealed partial class SqliteTransactionRepository(
         return new PagedResult<Transaction>(transactions, totalCount);
     }
 
+    public async Task<IReadOnlyList<Transaction>> GetAll(CancellationToken ct)
+    {
+        LogGettingAllTransactions();
+
+        await using var dbContext = await dbContextFactory.CreateDbContextAsync(ct);
+
+        var entities = await dbContext.Transactions
+            .Include(t => t.Category)
+            .AsNoTracking()
+            .ToListAsync(ct);
+
+        return ToDomain(entities);
+    }
+
     private static Transaction ToDomain(TransactionEntity entity) => new(
         entity.Id,
         entity.Type,

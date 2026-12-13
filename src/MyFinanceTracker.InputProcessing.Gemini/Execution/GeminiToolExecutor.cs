@@ -11,6 +11,7 @@ using MyFinanceTracker.UseCases.Category.Update;
 using MyFinanceTracker.UseCases.Transaction.Create;
 using MyFinanceTracker.UseCases.Transaction.Delete;
 using MyFinanceTracker.UseCases.Transaction.Get;
+using MyFinanceTracker.UseCases.Transaction.GetBalance;
 using MyFinanceTracker.UseCases.Transaction.GetById;
 using MyFinanceTracker.UseCases.Transaction.Update;
 
@@ -34,6 +35,7 @@ internal sealed partial class GeminiToolExecutor(
             GeminiToolDeclarationProvider.ToolNames.ListCategories => await HandleListCategories(ct),
             GeminiToolDeclarationProvider.ToolNames.GetTransactions => await HandleGetTransactions(args, ct),
             GeminiToolDeclarationProvider.ToolNames.GetTransactionById => await HandleGetTransactionById(args, ct),
+            GeminiToolDeclarationProvider.ToolNames.GetBalance => await HandleGetBalance(ct),
             GeminiToolDeclarationProvider.ToolNames.CreateCategory => await HandleCreateCategory(args, ct),
             GeminiToolDeclarationProvider.ToolNames.UpdateCategory => await HandleUpdateCategory(args, ct),
             _ => throw new UnreachableException($"Unsupported function call: '{functionCall.Name}'")
@@ -191,6 +193,11 @@ internal sealed partial class GeminiToolExecutor(
 
         error = new ValidationErrorItem(ValidationErrorCode.Transaction.InvalidId, rawId);
         return false;
+    }
+
+    private async Task<UseCaseResponse> HandleGetBalance(CancellationToken ct)
+    {
+        return await sender.Send(new GetBalanceRequest(), ct);
     }
 
     private async Task<UseCaseResponse> HandleListCategories(CancellationToken ct)
